@@ -28,12 +28,14 @@ export default function DashboardPage() {
   const [search, setSearch] = useState("");
   const [target, setTarget] = useState("");
   const [copied, setCopied] = useState(false);
+  const [shopName, setShopName] = useState("");
 
   const load = useCallback(async () => {
     const { data: shopData } = await supabase.from("shops").select("*").maybeSingle();
     setShop(shopData);
     if (shopData) {
       setTarget((prev) => (prev === "" ? String(shopData.visits_for_reward) : prev));
+      setShopName((prev) => (prev === "" ? shopData.name : prev));
       const { data } = await supabase.from("customer_overview").select("*").order("name");
       setCustomers((data as Customer[]) ?? []);
     }
@@ -91,6 +93,20 @@ export default function DashboardPage() {
     }
   }
 
+    async function renameShop(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (!shop) return;
+    const name = shopName.trim();
+    if (!name) return fail(t("nameInvalid"));
+    const { error } = await supabase.from("shops").update({ name }).eq("id", shop.id);
+    if (error) {
+      fail(t("genericError"));
+    } else {
+      setShopName(name);
+      ok(t("saved"));
+      load();
+    }
+  }
   async function addCustomer(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!shop) return;
@@ -166,7 +182,18 @@ export default function DashboardPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">{shop.name}</h1>
         <LangSwitcher lang={lang} setLang={setLang} />
-      </div>
+      </div>      <form onSubmit={renameShop} className="flex flex-col gap-1">
+        <label className="text-sm text-gray-400">{t("renameLabel")}</label>
+        <div className="flex gap-2">
+          <input
+            value={shopName}
+            onChange={(e) => setShopName(e.target.value)}
+            maxLength={60}
+            className={`${input} flex-1 sm:max-w-sm`}
+          />
+          <button className={button}>{t("save")}</button>
+        </div>
+      </form>
 
       {notice && (
         <p
