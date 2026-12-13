@@ -4,8 +4,9 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { createClient } from "@/lib/supabase/client";
 import { LangSwitcher, useLang } from "@/lib/i18n";
+import Reminders from "./reminders";
 
-type Shop = { id: string; name: string; slug: string; visits_for_reward: number };
+type Shop = { id: string; name: string; slug: string; visits_for_reward: number; reminder_days: number };
 type Customer = {
   id: string;
   name: string;
@@ -13,6 +14,7 @@ type Customer = {
   visit_count: number;
   redeemed_count: number;
   last_visit: string | null;
+    last_reminded_at: string | null;
 };
 type Notice = { ok: boolean; text: string } | null;
 
@@ -209,6 +211,7 @@ export default function DashboardPage() {
         </form>
       </div>
 
+      <Reminders shop={shop} customers={customers} lang={lang} onChange={load} />
       <div className="flex flex-col gap-3">
         <h2 className="text-lg font-semibold">{t("addCustomerTitle")}</h2>
         <form onSubmit={addCustomer} className="flex flex-col gap-3 sm:flex-row">
