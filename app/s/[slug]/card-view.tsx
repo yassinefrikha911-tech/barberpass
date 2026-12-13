@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { LangSwitcher, useLang } from "@/lib/i18n";
 
 type Card = {
   shop_name: string;
@@ -12,11 +13,12 @@ type Card = {
 };
 
 export default function CardView({ slug }: { slug: string }) {
+  const { lang, setLang, t, dir } = useLang();
   const [supabase] = useState(() => createClient());
   const [shopName, setShopName] = useState<string | null>(null);
   const [checked, setChecked] = useState(false);
   const [card, setCard] = useState<Card | null>(null);
-  const [message, setMessage] = useState("");
+  const [msg, setMsg] = useState<"" | "notFound" | "error">("");
 
   useEffect(() => {
     supabase.rpc("get_shop_name", { p_slug: slug }).then(({ data }) => {
@@ -33,21 +35,21 @@ export default function CardView({ slug }: { slug: string }) {
       p_phone: phone,
     });
     if (error) {
-      setMessage("Something went wrong. Please try again.");
+      setMsg("error");
       return;
     }
     const row = (data as Card[])[0];
     if (!row) {
       setCard(null);
-      setMessage("No card found for this number. Ask your barber to register you.");
+      setMsg("notFound");
       return;
     }
-    setMessage("");
+    setMsg("");
     setCard(row);
   }
 
-  if (!checked) return <p className="p-6">Loading...</p>;
-  if (!shopName) return <p className="p-6">This barbershop was not found.</p>;
+  if (!checked) return <p className="p-6">{t("loading")}</p>;
+  if (!shopName) return <p className="p-6">{t("shopNotFound")}</p>;
 
   const progress = card ? card.visit_count % card.target : 0;
   const available = card
@@ -55,26 +57,31 @@ export default function CardView({ slug }: { slug: string }) {
     : 0;
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-sm flex-col gap-6 p-6">
+    <main dir={dir} className="mx-auto flex min-h-screen max-w-sm flex-col gap-6 p-6">
+      <LangSwitcher lang={lang} setLang={setLang} />
       <h1 className="text-3xl font-bold">{shopName}</h1>
 
       <form onSubmit={lookup} className="flex flex-col gap-3">
-        <label className="text-sm text-gray-400">Enter your phone number to see your card</label>
+        <label className="text-sm text-gray-400">{t("cardPrompt")}</label>
         <input
           name="phone"
           type="tel"
+          dir="ltr"
           required
-          placeholder="Phone number"
-          className="rounded border border-gray-500 bg-transparent px-3 py-2"
+          placeholder="58 123 456"
+          className="rounded border border-gray-500 bg-transparent px-3 py-3"
         />
-        <button className="rounded bg-white px-4 py-2 font-medium text-black">Show my card</button>
+        <button className="rounded bg-white px-4 py-3 font-medium text-black">
+          {t("showCard")}
+        </button>
       </form>
 
-      {message && <p className="text-red-400">{message}</p>}
+      {msg === "notFound" && <p className="text-red-400">{t("notFoundCard")}</p>}
+      {msg === "error" && <p className="text-red-400">{t("genericError")}</p>}
 
       {card && (
         <section className="flex flex-col gap-4 rounded-lg border border-gray-700 p-5">
-          <p className="text-lg font-medium">Hello {card.customer_name}!</p>
+          <p className="text-lg font-medium">{t("hello", { name: card.customer_name })}</p>
           <div className="flex flex-wrap gap-2">
             {Array.from({ length: card.target }).map((_, i) => (
               <div
@@ -88,15 +95,15 @@ export default function CardView({ slug }: { slug: string }) {
             ))}
           </div>
           <p className="text-sm text-gray-400">
-            {progress} of {card.target} visits toward your next reward
+            {t("progressText", { p: progress, n: card.target })}
           </p>
           {available > 0 && (
             <p className="rounded bg-green-500 p-3 text-center font-bold text-black">
-              🎁 You have {available} reward(s) to claim! Show this to your barber.
+              {t("rewardBanner", { a: available })}
             </p>
           )}
           <p className="text-sm text-gray-400">
-            Total visits: {card.visit_count} · Rewards used: {card.redeemed_count}
+            {t("totals", { v: card.visit_count, r: card.redeemed_count })}
           </p>
         </section>
       )}
