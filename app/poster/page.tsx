@@ -25,7 +25,7 @@ export default function PosterPage() {
   if (loading) return <p className="p-6">...</p>;
   if (!shop) return <p className="p-6">Create your shop from the dashboard first.</p>;
 
-  const url = `${window.location.origin}/s/${shop.slug}`;
+  const url = `${(process.env.NEXT_PUBLIC_SITE_URL ?? window.location.origin)}/s/${shop.slug}`;
   const isLocal = window.location.hostname === "localhost";
 
   return (

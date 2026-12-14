@@ -152,7 +152,7 @@ function Dashboard() {
     async function copyLink() {
         if (!shop) return;
         try {
-            await navigator.clipboard.writeText(`${window.location.origin}/s/${shop.slug}`);
+            await navigator.clipboard.writeText(`${(process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.NEXT_PUBLIC_SITE_URL ?? window.location.origin)))))))))}/s/${shop.slug}`);
             setCopied(true);
             setTimeout(() => setCopied(false), 2000);
         } catch { }
@@ -207,7 +207,7 @@ function Dashboard() {
 
             <div className="flex flex-col gap-4 rounded-lg border border-gray-700 p-4 sm:flex-row sm:items-center">
                 <div className="w-fit rounded bg-white p-2">
-                    <QRCodeSVG value={`${window.location.origin}/s/${shop.slug}`} size={120} />
+                    <QRCodeSVG value={`${(process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.NEXT_PUBLIC_SITE_URL ?? window.location.origin))))))))}/s/${shop.slug}`} size={120} />
                 </div>
                 <div className="flex flex-col gap-2">
                     <p className="font-medium">{t("qrTitle")}</p>

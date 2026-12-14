@@ -69,7 +69,7 @@ export default function Reminders({
     await onChange();
   }
 
-  const link = `${window.location.origin}/s/${shop.slug}`;
+  const link = `${(process.env.NEXT_PUBLIC_SITE_URL ?? window.location.origin)}/s/${shop.slug}`;
   const input = "rounded border border-gray-500 bg-transparent px-3 py-2";
 
   return (
