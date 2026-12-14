@@ -54,14 +54,14 @@ export default function PosterPage() {
       </div>
 
       <section className="mx-auto flex max-w-xl flex-col items-center gap-6 px-6 py-10 text-center">
-        <h1 className="text-5xl font-extrabold">{shop.name}</h1>
+        <h1 className="text-5xl font-extrabold text-[#0f766e]">{shop.name}</h1>
 
         <p className="text-2xl font-semibold">Scannez pour voir votre carte de fidélité</p>
         <p dir="rtl" className="text-2xl font-semibold">
           امسح الرمز لعرض بطاقة الوفاء
         </p>
 
-        <div className="rounded-xl border-4 border-black bg-white p-4">
+        <div className="rounded-xl border-4 border-[#0f766e] bg-white p-4">
           <QRCodeSVG value={url} size={300} level="M" />
         </div>
 
@@ -70,7 +70,7 @@ export default function PosterPage() {
           أدخل رقم هاتفك وتابع زياراتك
         </p>
 
-        <div className="rounded-xl border-4 border-black px-6 py-3 text-xl font-bold">
+        <div className="rounded-xl border-4 border-[#0f766e] px-6 py-3 text-xl font-bold">
           <p>Après {shop.visits_for_reward} visites : une récompense !</p>
           <p dir="rtl">بعد {shop.visits_for_reward} زيارات: مكافأة!</p>
         </div>

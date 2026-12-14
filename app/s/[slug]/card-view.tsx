@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { LangSwitcher, useLang } from "@/lib/i18n";
+import Shell from "@/lib/shell";
 
 type Card = {
   shop_name: string;
@@ -12,7 +13,7 @@ type Card = {
   target: number;
 };
 
-export default function CardView({ slug }: { slug: string }) {
+function Card({ slug }: { slug: string }) {
   const { lang, setLang, t, dir } = useLang();
   const [supabase] = useState(() => createClient());
   const [shopName, setShopName] = useState<string | null>(null);
@@ -108,5 +109,12 @@ export default function CardView({ slug }: { slug: string }) {
         </section>
       )}
     </main>
+  );
+}
+export default function CardView(props: { slug: string }) {
+  return (
+    <Shell>
+      <Card {...props} />
+    </Shell>
   );
 }

@@ -5,6 +5,7 @@ import { QRCodeSVG } from "qrcode.react";
 import { createClient } from "@/lib/supabase/client";
 import { LangSwitcher, useLang } from "@/lib/i18n";
 import Reminders from "./reminders";
+import Shell from "@/lib/shell";
 
 type Shop = { id: string; name: string; slug: string; visits_for_reward: number; reminder_days: number };
 type Customer = {
@@ -18,7 +19,7 @@ type Customer = {
 };
 type Notice = { ok: boolean; text: string } | null;
 
-export default function DashboardPage() {
+function Dashboard() {
     const { lang, setLang, t, dir, locale } = useLang();
     const [supabase] = useState(() => createClient());
     const [shop, setShop] = useState<Shop | null>(null);
@@ -333,4 +334,11 @@ export default function DashboardPage() {
             </div>
         </div>
     );
+}
+export default function DashboardPage() {
+  return (
+    <Shell staff>
+      <Dashboard />
+    </Shell>
+  );
 }

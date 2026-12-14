@@ -66,3 +66,30 @@
     @apply bg-background text-foreground;
   }
 }
+/* BarberPass light theme */
+.bp{background:#f2f5f4;color:#14201d;color-scheme:light;font-family:system-ui,"Segoe UI",Inter,sans-serif}
+.bp h1{font-weight:700}
+.bp .text-gray-400,.bp .text-gray-300{color:#55615e}
+.bp .text-blue-400,.bp .text-green-400{color:#0f766e}
+.bp .text-red-400{color:#b42318}
+.bp .text-amber-400{color:#92600a}
+.bp .bg-green-900{background:#dcf3ee;color:#0b4f49}
+.bp .bg-red-900{background:#fde8e6;color:#8a1c13}
+.bp .text-black{color:#fff}
+.bp button.bg-white{background:#0f766e;color:#fff;border-radius:12px}
+.bp .bg-green-500{background:#0f766e;color:#fff}
+.bp button.bg-green-500{background:#f59e0b;color:#14201d;border-radius:12px}
+.bp .border-green-500{border-color:#0f766e}
+.bp a.bg-gray-300{background:#cfd9d6;color:#14201d}
+.bp .border-gray-600{border-color:#cfd9d6}
+.bp .border-gray-700{border-color:transparent;background:#fff;box-shadow:0 1px 3px rgba(15,40,35,.12)}
+.bp .rounded-lg,.bp li{border-radius:16px}
+.bp details li{background:#f2f5f4;box-shadow:none}
+.bp .bg-gray-700{background:#e4ebe9}
+.bp input,.bp select{background:#fff;color:#14201d;border:1px solid #cfd9d6;border-radius:12px}
+.bp input::placeholder{color:#7a8683}
+.bp input:focus,.bp select:focus{outline:2px solid #0f766e}
+.bp-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 20px;background:#fff;box-shadow:0 1px 3px rgba(15,40,35,.12);position:sticky;top:0;z-index:5}
+.bp-brand{font-weight:700;font-size:18px;color:#0f766e}
+.bp-out{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;color:#14201d}
+.bp-out:hover{background:#e4ebe9}
