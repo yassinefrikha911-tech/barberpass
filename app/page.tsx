@@ -1,58 +1,83 @@
-import { DeployButton } from "@/components/deploy-button";
-import { EnvVarWarning } from "@/components/env-var-warning";
-import { AuthButton } from "@/components/auth-button";
-import { Hero } from "@/components/hero";
-import { ThemeSwitcher } from "@/components/theme-switcher";
-import { ConnectSupabaseSteps } from "@/components/tutorial/connect-supabase-steps";
-import { SignUpUserSteps } from "@/components/tutorial/sign-up-user-steps";
-import { hasEnvVars } from "@/lib/utils";
 import Link from "next/link";
-import { Suspense } from "react";
+import Shell from "@/lib/shell";
+
+export const metadata = { title: "BarberPass" };
+
+const features = [
+  {
+    fr: "Carte de fidélité digitale",
+    ar: "بطاقة وفاء رقمية",
+    frText: "Vos clients scannent un code QR et suivent leurs visites sur leur téléphone.",
+    arText: "يمسح الحرفاء الرمز ويتابعون زياراتهم من هواتفهم.",
+  },
+  {
+    fr: "Récompenses automatiques",
+    ar: "مكافآت تلقائية",
+    frText: "Après le nombre de visites que vous choisissez, la récompense est prête.",
+    arText: "بعد عدد الزيارات الذي تختاره، تصبح المكافأة جاهزة.",
+  },
+  {
+    fr: "Rappels de coupe",
+    ar: "تذكير بموعد الحلاقة",
+    frText: "Relancez les clients qui ne sont pas revenus, en un clic sur WhatsApp.",
+    arText: "ذكّر الحرفاء الذين لم يعودوا بنقرة واحدة على واتساب.",
+  },
+];
 
 export default function Home() {
   return (
-    <main className="min-h-screen flex flex-col items-center">
-      <div className="flex-1 w-full flex flex-col gap-20 items-center">
-        <nav className="w-full flex justify-center border-b border-b-foreground/10 h-16">
-          <div className="w-full max-w-5xl flex justify-between items-center p-3 px-5 text-sm">
-            <div className="flex gap-5 items-center font-semibold">
-              <Link href={"/"}>Next.js Supabase Starter</Link>
-              <div className="flex items-center gap-2">
-                <DeployButton />
-              </div>
-            </div>
-            {!hasEnvVars ? (
-              <EnvVarWarning />
-            ) : (
-              <Suspense>
-                <AuthButton />
-              </Suspense>
-            )}
-          </div>
-        </nav>
-        <div className="flex-1 flex flex-col gap-20 max-w-5xl p-5">
-          <Hero />
-          <main className="flex-1 flex flex-col gap-6 px-4">
-            <h2 className="font-medium text-xl mb-4">Next steps</h2>
-            {hasEnvVars ? <SignUpUserSteps /> : <ConnectSupabaseSteps />}
-          </main>
-        </div>
-
-        <footer className="w-full flex items-center justify-center border-t mx-auto text-center text-xs gap-8 py-16">
-          <p>
-            Powered by{" "}
-            <a
-              href="https://supabase.com/?utm_source=create-next-app&utm_medium=template&utm_term=nextjs"
-              target="_blank"
-              className="font-bold hover:underline"
-              rel="noreferrer"
-            >
-              Supabase
-            </a>
+    <Shell>
+      <main className="flex flex-col gap-10 py-8">
+        <section className="flex flex-col gap-4">
+          <p className="text-lg font-bold text-[#0f766e]">BarberPass</p>
+          <h1 className="text-4xl font-extrabold leading-tight">
+            Fidélisez vos clients, simplement.
+          </h1>
+          <p dir="rtl" className="text-2xl font-bold">
+            اجعل حرفاءك أوفياء، ببساطة.
           </p>
-          <ThemeSwitcher />
-        </footer>
-      </div>
-    </main>
+          <p className="text-[#55615e]">
+            La carte de fidélité et les rappels pour les salons de coiffure.
+          </p>
+          <div className="flex flex-wrap gap-3 pt-2">
+            <Link
+              href="/auth/login"
+              className="rounded-xl bg-[#0f766e] px-6 py-3 font-semibold text-white"
+            >
+              Espace salon · دخول
+            </Link>
+            <Link
+              href="/auth/sign-up"
+              className="rounded-xl border border-[#0f766e] px-6 py-3 font-semibold text-[#0f766e]"
+            >
+              Créer un compte · حساب جديد
+            </Link>
+          </div>
+        </section>
+
+        <section className="flex flex-col gap-4">
+          {features.map((f) => (
+            <div key={f.fr} className="rounded-2xl bg-white p-5 shadow">
+              <h2 className="text-lg font-bold">{f.fr}</h2>
+              <p className="text-[#55615e]">{f.frText}</p>
+              <h2 dir="rtl" className="mt-3 text-lg font-bold">
+                {f.ar}
+              </h2>
+              <p dir="rtl" className="text-[#55615e]">
+                {f.arText}
+              </p>
+            </div>
+          ))}
+        </section>
+
+        <section className="rounded-2xl bg-[#e4f2ef] p-5">
+          <p className="font-semibold">Vous êtes client ?</p>
+          <p>Scannez le code QR affiché dans votre salon pour voir votre carte.</p>
+          <p dir="rtl" className="mt-2 font-semibold">
+            أنت حريف؟ امسح الرمز الموجود في الصالون لعرض بطاقتك.
+          </p>
+        </section>
+      </main>
+    </Shell>
   );
 }
