@@ -50,6 +50,18 @@ const fr = {
   totals: "Visites au total : {v} · Récompenses utilisées : {r}",
   notFoundCard: "Aucune carte trouvée pour ce numéro. Demandez à votre coiffeur de vous enregistrer.",
   shopNotFound: "Ce salon est introuvable.",
+    cardLabel: "CARTE DE FIDÉLITÉ",
+  newHere: "Nouveau ? Créez votre carte",
+  haveCard: "J'ai déjà une carte",
+  signupTitle: "Créer ma carte de fidélité",
+  yourName: "Votre nom",
+  acceptReminders: "J'accepte de recevoir des rappels de coupe sur WhatsApp (facultatif)",
+  createCard: "Créer ma carte",
+  welcome: "Bienvenue {name} ! Votre carte est prête.",
+  leftText: "Encore {n} visite(s) avant votre récompense",
+  otherCard: "Voir une autre carte",
+  tooMany: "Trop d'inscriptions en ce moment. Demandez à votre coiffeur de vous inscrire.",
+  nameInvalidC: "Entrez votre nom (2 caractères minimum).",
 };
 
 export type Key = keyof typeof fr;
@@ -100,6 +112,18 @@ const ar: Record<Key, string> = {
   totals: "مجموع الزيارات: {v} · المكافآت المستعملة: {r}",
   notFoundCard: "لم نجد بطاقة بهذا الرقم. اطلب من الحلاق تسجيلك.",
   shopNotFound: "هذا الصالون غير موجود.",
+    cardLabel: "بطاقة الوفاء",
+  newHere: "جديد؟ أنشئ بطاقتك",
+  haveCard: "لدي بطاقة بالفعل",
+  signupTitle: "إنشاء بطاقة الوفاء الخاصة بي",
+  yourName: "اسمك",
+  acceptReminders: "أوافق على تلقي تذكيرات الحلاقة عبر واتساب (اختياري)",
+  createCard: "إنشاء بطاقتي",
+  welcome: "مرحبا {name}! بطاقتك جاهزة.",
+  leftText: "بقيت {n} زيارة للحصول على المكافأة",
+  otherCard: "عرض بطاقة أخرى",
+  tooMany: "عدد كبير من التسجيلات حاليًا. اطلب من الحلاق تسجيلك.",
+  nameInvalidC: "أدخل اسمك (حرفان على الأقل).",
 };
 
 const en: Record<Key, string> = {
@@ -148,6 +172,18 @@ const en: Record<Key, string> = {
   totals: "Total visits: {v} · Rewards used: {r}",
   notFoundCard: "No card found for this number. Ask your barber to register you.",
   shopNotFound: "This barbershop was not found.",
+    cardLabel: "LOYALTY CARD",
+  newHere: "New here? Create your card",
+  haveCard: "I already have a card",
+  signupTitle: "Create my loyalty card",
+  yourName: "Your name",
+  acceptReminders: "I agree to receive haircut reminders on WhatsApp (optional)",
+  createCard: "Create my card",
+  welcome: "Welcome {name}! Your card is ready.",
+  leftText: "{n} more visit(s) until your reward",
+  otherCard: "View another card",
+  tooMany: "Too many sign-ups right now. Ask your barber to register you.",
+  nameInvalidC: "Enter your name (at least 2 characters).",
 };
 
 const dict: Record<Lang, Record<Key, string>> = { fr, ar, en };

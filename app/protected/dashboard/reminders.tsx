@@ -12,6 +12,7 @@ type CustomerInfo = {
   phone: string;
   last_visit: string | null;
   last_reminded_at: string | null;
+  accepts_reminders?: boolean;
 };
 
 export default function Reminders({
@@ -34,7 +35,7 @@ export default function Reminders({
 
   const due = useMemo(() => {
     return customers
-      .filter((c) => c.last_visit && daysSince(c.last_visit) >= limit)
+      .filter((c) => c.accepts_reminders !== false && c.last_visit && daysSince(c.last_visit) >= limit)
       .map((c) => ({
         c,
         days: daysSince(c.last_visit as string),
