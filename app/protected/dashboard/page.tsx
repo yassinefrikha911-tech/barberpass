@@ -137,7 +137,16 @@ function Dashboard() {
             load();
         }
     }
-
+    async function deleteCustomer(c: Customer) {
+        if (!window.confirm(t("confirmDelete", { name: c.name }))) return;
+        const { error } = await supabase.from("customers").delete().eq("id", c.id);
+        if (error) {
+            fail(t("genericError"));
+        } else {
+            ok(t("customerDeleted", { name: c.name }));
+            load();
+        }
+    }
     async function redeemReward(c: Customer) {
         if (!window.confirm(t("confirmRedeem", { name: c.name }))) return;
         const { error } = await supabase.from("redemptions").insert({ customer_id: c.id });
@@ -221,9 +230,9 @@ function Dashboard() {
                     <button onClick={copyLink} className="w-fit text-sm text-gray-300 underline">
                         {copied ? t("copied") : t("copyLink")}
                     </button>
-                              <a href="/poster" target="_blank" className="text-sm text-gray-300 underline">
-            {t("printPoster")}
-          </a>
+                    <a href="/poster" target="_blank" className="text-sm text-gray-300 underline">
+                        {t("printPoster")}
+                    </a>
                 </div>
                 <form onSubmit={saveTarget} className="flex flex-col gap-2 sm:ms-auto">
                     <label className="text-sm text-gray-400">{t("targetLabel")}</label>
@@ -325,6 +334,13 @@ function Dashboard() {
                                         <button onClick={() => addVisit(c)} className={button}>
                                             {t("addVisit")}
                                         </button>
+                                        <button
+                                            onClick={() => deleteCustomer(c)}
+                                            className="rounded px-4 py-3 font-medium text-red-400"
+                                            style={{ border: "1px solid #cfd9d6" }}
+                                        >
+                                            {t("deleteBtn")}
+                                        </button>
                                     </div>
                                 </li>
                             );
@@ -336,9 +352,9 @@ function Dashboard() {
     );
 }
 export default function DashboardPage() {
-  return (
-    <Shell staff>
-      <Dashboard />
-    </Shell>
-  );
+    return (
+        <Shell staff>
+            <Dashboard />
+        </Shell>
+    );
 }
