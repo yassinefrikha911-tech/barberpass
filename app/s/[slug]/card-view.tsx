@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Bebas_Neue } from "next/font/google";
 import { createClient } from "@/lib/supabase/client";
 import { LangSwitcher, useLang } from "@/lib/i18n";
-import Shell from "@/lib/shell";
+
+const bebas = Bebas_Neue({ weight: "400", subsets: ["latin"] });
 
 type CardData = {
   shop_name: string;
@@ -11,43 +13,22 @@ type CardData = {
   visit_count: number;
   redeemed_count: number;
   target: number;
+  last_visit: string | null;
+  card_no: number;
 };
 type Msg = "" | "notFound" | "error" | "tooMany" | "phone" | "name";
 
-const svg = {
-  width: 22,
-  height: 22,
-  viewBox: "0 0 24 24",
-  fill: "none",
-  stroke: "currentColor",
-  strokeWidth: 2.5,
-  strokeLinecap: "round" as const,
-  strokeLinejoin: "round" as const,
-  "aria-hidden": true,
-};
-
-function Stamp({ filled, gift }: { filled: boolean; gift: boolean }) {
+function Frame({ children }: { children: React.ReactNode }) {
   return (
     <div
-      className={`flex h-12 w-12 items-center justify-center rounded-full ${
-        filled
-          ? "bg-white text-[#0f766e] shadow"
-          : "border-2 border-dashed border-white/60 text-white/80"
-      }`}
+      className="fixed inset-0 z-50 overflow-auto"
+      style={{
+        background: "#0f3d3a",
+        color: "#fff",
+        fontFamily: "system-ui, 'Segoe UI', sans-serif",
+      }}
     >
-      {gift ? (
-        <svg {...svg}>
-          <polyline points="20 12 20 22 4 22 4 12" />
-          <rect x="2" y="7" width="20" height="5" />
-          <line x1="12" y1="22" x2="12" y2="7" />
-          <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
-          <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
-        </svg>
-      ) : filled ? (
-        <svg {...svg}>
-          <polyline points="20 6 9 17 4 12" />
-        </svg>
-      ) : null}
+      {children}
     </div>
   );
 }
@@ -126,8 +107,18 @@ function Card({ slug }: { slug: string }) {
     setMsg("");
   }
 
-  if (!checked) return <p className="p-6">{t("loading")}</p>;
-  if (!shopName) return <p className="p-6">{t("shopNotFound")}</p>;
+  if (!checked)
+    return (
+      <Frame>
+        <p className="p-6">{t("loading")}</p>
+      </Frame>
+    );
+  if (!shopName)
+    return (
+      <Frame>
+        <p className="p-6">{t("shopNotFound")}</p>
+      </Frame>
+    );
 
   const msgText: Record<Exclude<Msg, "">, string> = {
     notFound: t("notFoundCard"),
@@ -137,10 +128,10 @@ function Card({ slug }: { slug: string }) {
     name: t("nameInvalidC"),
   };
 
-  const field = "rounded-xl px-4 py-3";
-  const primary = "rounded-xl bg-[#0f766e] px-4 py-3 font-semibold text-white";
+  const field = "rounded-xl bg-white px-4 py-3 text-[#14201d]";
+  const amber = { background: "#f59e0b", color: "#14201d" };
 
-  let cardView = null;
+  let ticket = null;
   if (card) {
     const target = card.target;
     const progress = card.visit_count % target;
@@ -149,114 +140,231 @@ function Card({ slug }: { slug: string }) {
       Math.floor(card.visit_count / target) - card.redeemed_count
     );
     const shown = available > 0 && progress === 0 ? target : progress;
-    cardView = (
-      <section className="flex flex-col gap-4">
+    const days = card.last_visit
+      ? Math.max(
+          0,
+          Math.floor((Date.now() - new Date(card.last_visit).getTime()) / 86400000)
+        )
+      : null;
+
+    const stats: [string, string][] = [
+      [String(card.visit_count), t("statVisits")],
+      [String(card.redeemed_count), t("statRewards")],
+      [days === null ? "–" : String(days), t("statDays")],
+    ];
+
+    ticket = (
+      <>
         {welcome && (
-          <p className="rounded-2xl bg-[#dcf3ee] p-3 text-[#0b4f49]">
+          <p className="rounded-2xl p-3" style={{ background: "#dcf3ee", color: "#0b4f49" }}>
             {t("welcome", { name: card.customer_name })}
           </p>
         )}
-        <div
-          className="rounded-3xl p-6 text-white shadow-lg"
-          style={{ background: "linear-gradient(135deg,#0f766e,#115e59)" }}
-        >
-          <p className="text-xs font-semibold tracking-widest text-white/85">
-            {t("cardLabel")}
-          </p>
-          <p className="mt-1 text-2xl font-extrabold">{card.shop_name}</p>
-          <div className="my-5 grid grid-cols-5 justify-items-center gap-3" dir="ltr">
-            {Array.from({ length: target }).map((_, i) => (
-              <Stamp key={i} filled={i < shown} gift={i === target - 1} />
-            ))}
-          </div>
-          <div className="flex items-end justify-between gap-3">
-            <p className="text-lg font-semibold">{card.customer_name}</p>
-            <p className="text-sm text-white/85" dir="ltr">
-              {shown}/{target}
+
+        <div className="relative" style={{ background: "#fff", borderRadius: 20, color: "#14201d" }}>
+          <div
+            style={{
+              background: "#0f766e",
+              color: "#fff",
+              borderRadius: "20px 20px 0 0",
+              padding: "20px 24px",
+            }}
+          >
+            <p style={{ fontSize: 12, letterSpacing: "0.2em", opacity: 0.85 }}>
+              {t("cardLabel")}
             </p>
+            <h1
+              className={bebas.className}
+              style={{ fontSize: 36, letterSpacing: "0.06em", lineHeight: 1.1 }}
+            >
+              {card.shop_name.toUpperCase()}
+            </h1>
+          </div>
+
+          <div style={{ padding: "18px 24px 0", textAlign: "center" }}>
+            <div
+              className={bebas.className}
+              dir="ltr"
+              style={{ fontSize: 130, lineHeight: 1, color: "#0f766e" }}
+            >
+              {shown}
+              <span style={{ fontSize: 48, color: "#55615e" }}>/{target}</span>
+            </div>
+            <div className="flex flex-wrap justify-center gap-2" dir="ltr">
+              {Array.from({ length: target }).map((_, i) => {
+                const on = i < shown;
+                return (
+                  <span
+                    key={i}
+                    className="flex h-[30px] w-[30px] items-center justify-center rounded-full text-sm font-semibold"
+                    style={
+                      on
+                        ? { background: "#0f766e", color: "#fff" }
+                        : { border: "2px dashed #9db3af", color: "#9db3af" }
+                    }
+                  >
+                    {on ? "✓" : i === target - 1 ? "★" : ""}
+                  </span>
+                );
+              })}
+            </div>
+            {available > 0 ? (
+              <p
+                className="mt-4 rounded-xl p-3 text-center font-bold"
+                style={amber}
+              >
+                {t("rewardBanner", { a: available })}
+              </p>
+            ) : (
+              <p className="mt-4" style={{ fontSize: 16 }}>
+                {t("leftText", { n: target - progress })}
+              </p>
+            )}
+          </div>
+
+          <div
+            className="relative mt-5"
+            style={{ borderTop: "2px dashed #b8c7c4" }}
+          >
+            <span
+              className="absolute"
+              style={{
+                top: -16,
+                left: -15,
+                width: 30,
+                height: 30,
+                borderRadius: "50%",
+                background: "#0f3d3a",
+              }}
+            />
+            <span
+              className="absolute"
+              style={{
+                top: -16,
+                right: -15,
+                width: 30,
+                height: 30,
+                borderRadius: "50%",
+                background: "#0f3d3a",
+              }}
+            />
+          </div>
+
+          <div className="flex flex-col gap-3" style={{ padding: "18px 24px 24px" }}>
+            <div className="flex items-center justify-between gap-3">
+              <b style={{ fontSize: 20 }}>{card.customer_name}</b>
+              <span dir="ltr" style={{ fontSize: 13, color: "#55615e" }}>
+                N° {String(card.card_no).padStart(4, "0")}
+              </span>
+            </div>
+            <div className="grid grid-cols-3 gap-2">
+              {stats.map(([n, label]) => (
+                <div
+                  key={label}
+                  className="rounded-xl p-2 text-center"
+                  style={{ background: "#e4f2ef" }}
+                >
+                  <div
+                    className={bebas.className}
+                    style={{ fontSize: 34, lineHeight: 1.1, color: "#0f766e" }}
+                  >
+                    {n}
+                  </div>
+                  <div style={{ fontSize: 11, color: "#55615e", lineHeight: 1.2 }}>
+                    {label}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div
+              aria-hidden="true"
+              style={{
+                height: 30,
+                background:
+                  "repeating-linear-gradient(90deg,#14201d 0 2px,#fff 2px 5px,#14201d 5px 6px,#fff 6px 10px)",
+              }}
+            />
           </div>
         </div>
 
-        {available > 0 ? (
-          <p className="rounded-2xl bg-[#f59e0b] p-4 text-center font-bold text-[#14201d]">
-            {t("rewardBanner", { a: available })}
-          </p>
-        ) : (
-          <p className="text-center font-medium">
-            {t("leftText", { n: target - progress })}
-          </p>
-        )}
-        <p className="text-center text-sm text-gray-400">
-          {t("totals", { v: card.visit_count, r: card.redeemed_count })}
-        </p>
         <button onClick={reset} className="text-sm underline">
           {t("otherCard")}
         </button>
-      </section>
+      </>
     );
   }
 
   return (
-    <main dir={dir} className="mx-auto flex min-h-screen max-w-sm flex-col gap-6 py-4">
-      <LangSwitcher lang={lang} setLang={setLang} />
-      <h1 className="text-3xl font-bold">{shopName}</h1>
+    <Frame>
+      <main dir={dir} className="mx-auto flex min-h-full max-w-sm flex-col gap-5 p-5">
+        <LangSwitcher lang={lang} setLang={setLang} />
 
-      {cardView ?? (
-        <>
-          {mode === "lookup" ? (
-            <form onSubmit={lookup} className="flex flex-col gap-3">
-              <label className="text-sm text-gray-400">{t("cardPrompt")}</label>
-              <input
-                name="phone"
-                type="tel"
-                dir="ltr"
-                required
-                placeholder="58 123 456"
-                className={field}
-              />
-              <button className={primary}>{t("showCard")}</button>
-            </form>
-          ) : (
-            <form onSubmit={signup} className="flex flex-col gap-3">
-              <h2 className="text-lg font-semibold">{t("signupTitle")}</h2>
-              <input name="name" required placeholder={t("yourName")} className={field} />
-              <input
-                name="phone"
-                type="tel"
-                dir="ltr"
-                required
-                placeholder="58 123 456"
-                className={field}
-              />
-              <label className="flex items-start gap-3 text-sm">
-                <input name="accepts" type="checkbox" className="mt-1 h-5 w-5" />
-                <span>{t("acceptReminders")}</span>
-              </label>
-              <button className={primary}>{t("createCard")}</button>
-            </form>
-          )}
+        {ticket ?? (
+          <>
+            <h1
+              className={bebas.className}
+              style={{ fontSize: 44, letterSpacing: "0.05em", lineHeight: 1.1 }}
+            >
+              {shopName.toUpperCase()}
+            </h1>
 
-          {msg && <p className="text-red-400">{msgText[msg]}</p>}
+            {mode === "lookup" ? (
+              <form onSubmit={lookup} className="flex flex-col gap-3">
+                <label className="text-sm" style={{ color: "#cfe3df" }}>
+                  {t("cardPrompt")}
+                </label>
+                <input
+                  name="phone"
+                  type="tel"
+                  dir="ltr"
+                  required
+                  placeholder="58 123 456"
+                  className={field}
+                />
+                <button className="rounded-xl px-4 py-3 font-semibold" style={amber}>
+                  {t("showCard")}
+                </button>
+              </form>
+            ) : (
+              <form onSubmit={signup} className="flex flex-col gap-3">
+                <h2 className="text-lg font-semibold">{t("signupTitle")}</h2>
+                <input name="name" required placeholder={t("yourName")} className={field} />
+                <input
+                  name="phone"
+                  type="tel"
+                  dir="ltr"
+                  required
+                  placeholder="58 123 456"
+                  className={field}
+                />
+                <label className="flex items-start gap-3 text-sm">
+                  <input name="accepts" type="checkbox" className="mt-1 h-5 w-5" />
+                  <span>{t("acceptReminders")}</span>
+                </label>
+                <button className="rounded-xl px-4 py-3 font-semibold" style={amber}>
+                  {t("createCard")}
+                </button>
+              </form>
+            )}
 
-          <button
-            onClick={() => {
-              setMode(mode === "lookup" ? "signup" : "lookup");
-              setMsg("");
-            }}
-            className="text-sm font-semibold text-[#0f766e] underline"
-          >
-            {mode === "lookup" ? t("newHere") : t("haveCard")}
-          </button>
-        </>
-      )}
-    </main>
+            {msg && <p style={{ color: "#fca5a5" }}>{msgText[msg]}</p>}
+
+            <button
+              onClick={() => {
+                setMode(mode === "lookup" ? "signup" : "lookup");
+                setMsg("");
+              }}
+              className="text-sm font-semibold underline"
+            >
+              {mode === "lookup" ? t("newHere") : t("haveCard")}
+            </button>
+          </>
+        )}
+      </main>
+    </Frame>
   );
 }
 
 export default function CardView(props: { slug: string }) {
-  return (
-    <Shell>
-      <Card {...props} />
-    </Shell>
-  );
+  return <Card {...props} />;
 }

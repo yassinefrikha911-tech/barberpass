@@ -62,6 +62,9 @@ const fr = {
   otherCard: "Voir une autre carte",
   tooMany: "Trop d'inscriptions en ce moment. Demandez à votre coiffeur de vous inscrire.",
   nameInvalidC: "Entrez votre nom (2 caractères minimum).",
+    statVisits: "visites",
+  statRewards: "récompenses utilisées",
+  statDays: "jours depuis votre dernière visite",
 };
 
 export type Key = keyof typeof fr;
@@ -124,6 +127,9 @@ const ar: Record<Key, string> = {
   otherCard: "عرض بطاقة أخرى",
   tooMany: "عدد كبير من التسجيلات حاليًا. اطلب من الحلاق تسجيلك.",
   nameInvalidC: "أدخل اسمك (حرفان على الأقل).",
+    statVisits: "زيارات",
+  statRewards: "مكافآت مستعملة",
+  statDays: "يومًا منذ آخر زيارة",
 };
 
 const en: Record<Key, string> = {
@@ -184,6 +190,9 @@ const en: Record<Key, string> = {
   otherCard: "View another card",
   tooMany: "Too many sign-ups right now. Ask your barber to register you.",
   nameInvalidC: "Enter your name (at least 2 characters).",
+    statVisits: "visits",
+  statRewards: "rewards used",
+  statDays: "days since your last visit",
 };
 
 const dict: Record<Lang, Record<Key, string>> = { fr, ar, en };
