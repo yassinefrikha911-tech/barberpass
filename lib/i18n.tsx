@@ -50,10 +50,10 @@ const fr = {
   totals: "Visites au total : {v} · Récompenses utilisées : {r}",
   notFoundCard: "Aucune carte trouvée pour ce numéro. Demandez à votre coiffeur de vous enregistrer.",
   shopNotFound: "Ce salon est introuvable.",
-    deleteBtn: "Supprimer",
+  deleteBtn: "Supprimer",
   confirmDelete: "Supprimer {name} ? Ses visites et récompenses seront supprimées définitivement.",
   customerDeleted: "{name} a été supprimé.",
-    cardLabel: "CARTE DE FIDÉLITÉ",
+  cardLabel: "CARTE DE FIDÉLITÉ",
   newHere: "Nouveau ? Créez votre carte",
   haveCard: "J'ai déjà une carte",
   signupTitle: "Créer ma carte de fidélité",
@@ -65,9 +65,15 @@ const fr = {
   otherCard: "Voir une autre carte",
   tooMany: "Trop d'inscriptions en ce moment. Demandez à votre coiffeur de vous inscrire.",
   nameInvalidC: "Entrez votre nom (2 caractères minimum).",
-    statVisits: "visites",
+  statVisits: "visites",
   statRewards: "récompenses utilisées",
   statDays: "jours depuis votre dernière visite",
+  rewardReady: "RÉCOMPENSE PRÊTE",
+  cutHint: "Glissez les ciseaux pour l'ouvrir",
+  cutOpen: "Ouvrir",
+  onUs: "Votre prochaine visite est offerte !",
+  showBarber: "Montrez cet écran à votre coiffeur pour en profiter.",
+  cutAgain: "Rejouer l'animation",
 };
 
 export type Key = keyof typeof fr;
@@ -118,10 +124,10 @@ const ar: Record<Key, string> = {
   totals: "مجموع الزيارات: {v} · المكافآت المستعملة: {r}",
   notFoundCard: "لم نجد بطاقة بهذا الرقم. اطلب من الحلاق تسجيلك.",
   shopNotFound: "هذا الصالون غير موجود.",
-    deleteBtn: "حذف",
+  deleteBtn: "حذف",
   confirmDelete: "حذف {name}؟ ستُحذف زياراته ومكافآته نهائيًا.",
   customerDeleted: "تم حذف {name}.",
-    cardLabel: "بطاقة الوفاء",
+  cardLabel: "بطاقة الوفاء",
   newHere: "جديد؟ أنشئ بطاقتك",
   haveCard: "لدي بطاقة بالفعل",
   signupTitle: "إنشاء بطاقة الوفاء الخاصة بي",
@@ -133,9 +139,15 @@ const ar: Record<Key, string> = {
   otherCard: "عرض بطاقة أخرى",
   tooMany: "عدد كبير من التسجيلات حاليًا. اطلب من الحلاق تسجيلك.",
   nameInvalidC: "أدخل اسمك (حرفان على الأقل).",
-    statVisits: "زيارات",
+  statVisits: "زيارات",
   statRewards: "مكافآت مستعملة",
   statDays: "يومًا منذ آخر زيارة",
+  rewardReady: "المكافأة جاهزة",
+  cutHint: "اسحب المقص لفتحها",
+  cutOpen: "فتح",
+  onUs: "زيارتك القادمة علينا!",
+  showBarber: "أظهر هذه الشاشة للحلاق للاستفادة منها.",
+  cutAgain: "إعادة الحركة",
 };
 
 const en: Record<Key, string> = {
@@ -184,10 +196,10 @@ const en: Record<Key, string> = {
   totals: "Total visits: {v} · Rewards used: {r}",
   notFoundCard: "No card found for this number. Ask your barber to register you.",
   shopNotFound: "This barbershop was not found.",
-    deleteBtn: "Delete",
+  deleteBtn: "Delete",
   confirmDelete: "Delete {name}? Their visits and rewards will be permanently deleted.",
   customerDeleted: "{name} was deleted.",
-    cardLabel: "LOYALTY CARD",
+  cardLabel: "LOYALTY CARD",
   newHere: "New here? Create your card",
   haveCard: "I already have a card",
   signupTitle: "Create my loyalty card",
@@ -199,9 +211,15 @@ const en: Record<Key, string> = {
   otherCard: "View another card",
   tooMany: "Too many sign-ups right now. Ask your barber to register you.",
   nameInvalidC: "Enter your name (at least 2 characters).",
-    statVisits: "visits",
+  statVisits: "visits",
   statRewards: "rewards used",
   statDays: "days since your last visit",
+  rewardReady: "REWARD READY",
+  cutHint: "Drag the scissors to open it",
+  cutOpen: "Open",
+  onUs: "Your next visit is on us!",
+  showBarber: "Show this screen to your barber to claim it.",
+  cutAgain: "Replay",
 };
 
 const dict: Record<Lang, Record<Key, string>> = { fr, ar, en };
@@ -214,14 +232,14 @@ export function useLang() {
     try {
       const saved = localStorage.getItem("barberpass-lang");
       if (saved === "fr" || saved === "ar" || saved === "en") setLangState(saved);
-    } catch {}
+    } catch { }
   }, []);
 
   function setLang(l: Lang) {
     setLangState(l);
     try {
       localStorage.setItem("barberpass-lang", l);
-    } catch {}
+    } catch { }
   }
 
   function t(key: Key, vars?: Record<string, string | number>) {
@@ -253,9 +271,8 @@ export function LangSwitcher({ lang, setLang }: { lang: Lang; setLang: (l: Lang)
         <button
           key={code}
           onClick={() => setLang(code)}
-          className={`rounded px-3 py-1 text-sm ${
-            lang === code ? "bg-white text-black" : "border border-gray-600"
-          }`}
+          className={`rounded px-3 py-1 text-sm ${lang === code ? "bg-white text-black" : "border border-gray-600"
+            }`}
         >
           {label}
         </button>

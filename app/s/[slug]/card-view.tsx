@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Bebas_Neue } from "next/font/google";
 import { createClient } from "@/lib/supabase/client";
-import { LangSwitcher, useLang } from "@/lib/i18n";
+import { LangSwitcher, useLang, type Key } from "@/lib/i18n";
 
 const bebas = Bebas_Neue({ weight: "400", subsets: ["latin"] });
 
@@ -32,7 +32,256 @@ function Frame({ children }: { children: React.ReactNode }) {
     </div>
   );
 }
+function RewardCut({
+  t,
+  count,
+}: {
+  t: (key: Key, vars?: Record<string, string | number>) => string;
+  count: number;
+}) {
+  const [p, setP] = useState(0);
+  const [open, setOpen] = useState(false);
+  const [drag, setDrag] = useState(false);
+  const track = useRef<HTMLDivElement>(null);
 
+  function finish() {
+    setP(1);
+    setOpen(true);
+    try {
+      navigator.vibrate?.(40);
+    } catch { }
+  }
+
+  function move(clientX: number) {
+    const el = track.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const v = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+    if (v >= 0.96) {
+      setDrag(false);
+      finish();
+    } else {
+      setP(v);
+    }
+  }
+
+  function reset() {
+    setOpen(false);
+    setP(0);
+  }
+
+  const half = (top: boolean) => (
+    <div
+      className="bp-anim"
+      style={{
+        position: "absolute",
+        left: 0,
+        right: 0,
+        ...(top ? { top: 0 } : { bottom: 0 }),
+        height: 75,
+        overflow: "hidden",
+        zIndex: 1,
+        transformOrigin: top ? "0 100%" : "100% 0",
+        transform: open
+          ? top
+            ? "translateY(-16px) rotate(-4deg)"
+            : "translateY(16px) rotate(4deg)"
+          : "none",
+        transition: "transform .6s cubic-bezier(.2,.8,.2,1)",
+      }}
+    >
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          right: 0,
+          top: top ? 0 : -75,
+          height: 150,
+          borderRadius: 16,
+          background: "linear-gradient(135deg,#f59e0b,#fbbf24)",
+          color: "#14201d",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 4,
+          textAlign: "center",
+          padding: "0 16px",
+        }}
+      >
+        <span style={{ fontSize: 12, letterSpacing: "0.3em", fontWeight: 700 }}>
+          ★ ★ ★
+        </span>
+        <span className={bebas.className} style={{ fontSize: 44, lineHeight: 1 }}>
+          {t("rewardReady")}
+          {count > 1 ? ` ×${count}` : ""}
+        </span>
+        <span style={{ fontSize: 13 }}>{t("cutHint")}</span>
+      </div>
+    </div>
+  );
+
+  const colors = ["#0f766e", "#f59e0b", "#c8342b", "#2b4a7a", "#fbbf24"];
+
+  return (
+    <div dir="ltr">
+      <style>{`
+        @keyframes bpfall {
+          from { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+          to { transform: translateY(170px) rotate(540deg); opacity: 0; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .bp-anim, .bp-confetti { animation: none !important; transition: none !important; }
+          .bp-confetti { display: none; }
+        }
+      `}</style>
+
+      <div ref={track} style={{ position: "relative", height: 150, marginBottom: 16 }}>
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            borderRadius: 16,
+            background: "#fff7e0",
+            border: "2px dashed #f59e0b",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 6,
+            textAlign: "center",
+            padding: "0 12px",
+            opacity: open ? 1 : 0,
+            transition: "opacity .4s .25s",
+          }}
+        >
+          <b className={bebas.className} style={{ fontSize: 34, color: "#92600a", lineHeight: 1.1 }}>
+            {t("onUs")}
+          </b>
+          <span style={{ fontSize: 13, color: "#55615e" }}>{t("showBarber")}</span>
+        </div>
+
+        {half(true)}
+        {half(false)}
+
+        {open &&
+          Array.from({ length: 18 }).map((_, i) => (
+            <span
+              key={i}
+              className="bp-confetti"
+              style={{
+                position: "absolute",
+                top: 0,
+                left: `${(i * 5.5 + 3) % 96}%`,
+                width: 8,
+                height: 14,
+                borderRadius: 2,
+                background: colors[i % colors.length],
+                zIndex: 3,
+                animation: `bpfall 1.5s ease-out ${i * 0.06}s both`,
+              }}
+            />
+          ))}
+
+        <div
+          style={{
+            position: "absolute",
+            left: 8,
+            right: 8,
+            top: 75,
+            borderTop: "2px dashed rgba(20,32,29,.55)",
+            zIndex: 2,
+            opacity: open ? 0 : 1,
+            pointerEvents: "none",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            left: 8,
+            top: 74,
+            height: 3,
+            width: `calc((100% - 16px) * ${p})`,
+            background: "#14201d",
+            zIndex: 2,
+            opacity: open ? 0 : 1,
+            transition: drag ? "none" : "width .3s",
+            pointerEvents: "none",
+          }}
+        />
+
+        {!open && (
+          <div
+            role="presentation"
+            onPointerDown={(e) => {
+              e.currentTarget.setPointerCapture(e.pointerId);
+              setDrag(true);
+            }}
+            onPointerMove={(e) => {
+              if (drag) move(e.clientX);
+            }}
+            onPointerUp={() => {
+              setDrag(false);
+              setP(0);
+            }}
+            onPointerCancel={() => {
+              setDrag(false);
+              setP(0);
+            }}
+            style={{
+              position: "absolute",
+              top: 75 - 22,
+              left: `calc((100% - 44px) * ${p})`,
+              width: 44,
+              height: 44,
+              borderRadius: "50%",
+              background: "#14201d",
+              color: "#fff",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              touchAction: "none",
+              cursor: "grab",
+              zIndex: 4,
+              boxShadow: "0 2px 6px rgba(0,0,0,.3)",
+              transition: drag ? "none" : "left .3s",
+            }}
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="6" cy="6" r="3" />
+              <circle cx="6" cy="18" r="3" />
+              <line x1="20" y1="4" x2="8.12" y2="15.88" />
+              <line x1="14.47" y1="14.48" x2="20" y2="20" />
+              <line x1="8.12" y1="8.12" x2="12" y2="12" />
+            </svg>
+          </div>
+        )}
+      </div>
+
+      <div style={{ textAlign: "center" }}>
+        {open ? (
+          <button onClick={reset} className="text-sm underline" style={{ color: "#55615e" }}>
+            {t("cutAgain")}
+          </button>
+        ) : (
+          <button onClick={finish} className="text-sm underline" style={{ color: "#55615e" }}>
+            {t("cutOpen")}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
 function Card({ slug }: { slug: string }) {
   const { lang, setLang, t, dir } = useLang();
   const [supabase] = useState(() => createClient());
@@ -142,9 +391,9 @@ function Card({ slug }: { slug: string }) {
     const shown = available > 0 && progress === 0 ? target : progress;
     const days = card.last_visit
       ? Math.max(
-          0,
-          Math.floor((Date.now() - new Date(card.last_visit).getTime()) / 86400000)
-        )
+        0,
+        Math.floor((Date.now() - new Date(card.last_visit).getTime()) / 86400000)
+      )
       : null;
 
     const stats: [string, string][] = [
@@ -209,12 +458,9 @@ function Card({ slug }: { slug: string }) {
               })}
             </div>
             {available > 0 ? (
-              <p
-                className="mt-4 rounded-xl p-3 text-center font-bold"
-                style={amber}
-              >
-                {t("rewardBanner", { a: available })}
-              </p>
+              <div className="mt-4">
+                <RewardCut t={t} count={available} />
+              </div>
             ) : (
               <p className="mt-4" style={{ fontSize: 16 }}>
                 {t("leftText", { n: target - progress })}
