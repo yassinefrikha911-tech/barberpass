@@ -62,8 +62,24 @@ export default function PosterPage() {
         </p>
 
         <div className="rounded-xl border-4 border-[#0f766e] bg-white p-4">
-          <QRCodeSVG value={url} size={300} level="M" />
-        </div>
+          <QRCodeSVG
+            value={url}
+            size={300}
+            level="H"
+            fgColor="#0f3d3a"
+            bgColor="#ffffff"
+            marginSize={2}
+            imageSettings={{
+              src:
+                "data:image/svg+xml;utf8," +
+                encodeURIComponent(
+                  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#0f766e"/><text x="50" y="68" font-size="60" font-weight="700" text-anchor="middle" fill="#fff" font-family="Arial">B</text></svg>'
+                ),
+              height: 56,
+              width: 56,
+              excavate: true,
+            }}
+          />        </div>
 
         <p className="text-lg">Entrez votre numéro de téléphone et suivez vos visites</p>
         <p dir="rtl" className="text-lg">
@@ -75,9 +91,12 @@ export default function PosterPage() {
           <p dir="rtl">بعد {shop.visits_for_reward} زيارات: مكافأة!</p>
         </div>
 
-        <p dir="ltr" className="break-all text-sm text-gray-600">
-          {url}
-        </p>
+        <div className="text-center">
+          <p className="text-base">Pas de scan ? Tapez cette adresse · أو اكتب هذا العنوان</p>
+          <p dir="ltr" className="break-all text-2xl font-bold">
+            {url.replace(/^https?:\/\//, "")}
+          </p>
+        </div>
       </section>
     </main>
   );
