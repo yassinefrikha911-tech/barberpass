@@ -74,6 +74,10 @@ const fr = {
   onUs: "Votre prochaine visite est offerte !",
   showBarber: "Montrez cet écran à votre coiffeur pour en profiter.",
   cutAgain: "Rejouer l'animation",
+  homeBenefit: "Retrouvez votre carte en un clic, sans QR code.",
+  addHome: "Ajouter à l'écran d'accueil",
+  iosHint: "Sur iPhone : touchez Partager, puis « Sur l'écran d'accueil ».",
+  menuHint: "Ouvrez le menu du navigateur (⋮) puis « Ajouter à l'écran d'accueil ».",
 };
 
 export type Key = keyof typeof fr;
@@ -148,6 +152,10 @@ const ar: Record<Key, string> = {
   onUs: "زيارتك القادمة علينا!",
   showBarber: "أظهر هذه الشاشة للحلاق للاستفادة منها.",
   cutAgain: "إعادة الحركة",
+  homeBenefit: "اعثر على بطاقتك بنقرة واحدة دون الحاجة إلى رمز QR.",
+  addHome: "إضافة إلى الشاشة الرئيسية",
+  iosHint: "على الآيفون: اضغط على مشاركة ثم «إضافة إلى الشاشة الرئيسية».",
+  menuHint: "افتح قائمة المتصفح (⋮) ثم اختر «إضافة إلى الشاشة الرئيسية».",
 };
 
 const en: Record<Key, string> = {
@@ -220,6 +228,10 @@ const en: Record<Key, string> = {
   onUs: "Your next visit is on us!",
   showBarber: "Show this screen to your barber to claim it.",
   cutAgain: "Replay",
+  homeBenefit: "Find your card in one tap, no QR code needed.",
+  addHome: "Add to home screen",
+  iosHint: "On iPhone: tap Share, then “Add to Home Screen”.",
+  menuHint: "Open the browser menu (⋮), then “Add to Home screen”.",
 };
 
 const dict: Record<Lang, Record<Key, string>> = { fr, ar, en };
