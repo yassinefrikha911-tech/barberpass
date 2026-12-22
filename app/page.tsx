@@ -2,19 +2,13 @@ import Link from "next/link";
 import { Bebas_Neue } from "next/font/google";
 import RequestForm from "./home-request-form";
 import Gallery from "./home-gallery";
+import Contact from "./home-contact";
 
 export const metadata = { title: "BarberPass" };
 
 const bebas = Bebas_Neue({ weight: "400", subsets: ["latin"] });
 
-// ✏️ Edit these lines with your own details. Empty lines are hidden on the page.
-const CONTACT = {
-  phone: "", // e.g. "+216 22 000 000"
-  whatsapp: "", // digits only, e.g. "21622000000"
-  city: "", // e.g. "Votre ville, Tunisie"
-  mapsUrl: "", // a Google Maps link
-  hours: "", // e.g. "Lundi–Samedi · 9h–18h"
-};
+
 
 const features = [
   {
@@ -71,7 +65,6 @@ const POLE =
   "repeating-linear-gradient(45deg,#c8342b 0 14px,#ffffff 14px 28px,#2b4a7a 28px 42px)";
 
 export default function Home() {
-  const hasContact = Object.values(CONTACT).some(Boolean);
 
   return (
     <div
@@ -267,46 +260,7 @@ export default function Home() {
         </div>
       </section>
 
-      {hasContact && (
-        <section id="contact" className="px-5 py-14">
-          <div className="mx-auto flex max-w-5xl flex-col gap-3">
-            <h2 className="text-3xl font-extrabold">Contact · اتصل بنا</h2>
-            {CONTACT.hours && <p>🕒 {CONTACT.hours}</p>}
-            {CONTACT.city && <p>📍 {CONTACT.city}</p>}
-            {CONTACT.phone && (
-              <p dir="ltr">
-                ☎{" "}
-                <a className="underline" href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}>
-                  {CONTACT.phone}
-                </a>
-              </p>
-            )}
-            <div className="flex flex-wrap gap-3 pt-2">
-              {CONTACT.whatsapp && (
-                <a
-                  href={`https://wa.me/${CONTACT.whatsapp}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-xl px-5 py-3 font-bold text-white"
-                  style={{ background: "#0f766e" }}
-                >
-                  WhatsApp
-                </a>
-              )}
-              {CONTACT.mapsUrl && (
-                <a
-                  href={CONTACT.mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-xl border-2 border-[#0f766e] px-5 py-3 font-bold text-[#0f766e]"
-                >
-                  Google Maps →
-                </a>
-              )}
-            </div>
-          </div>
-        </section>
-      )}
+      <Contact />
 
       <footer
         className="px-5 py-10 text-center text-sm"
