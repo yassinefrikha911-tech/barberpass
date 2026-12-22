@@ -352,9 +352,11 @@ function Dashboard() {
     );
 }
 export default function DashboardPage() {
-    return (
-        <Shell staff>
-            <Dashboard />
-        </Shell>
-    );
+  return (
+    <Shell staff>
+      <link rel="manifest" href="/pro-manifest" />
+      <link rel="apple-touch-icon" href="/pwa-icon/180" />
+      <Dashboard />
+    </Shell>
+  );
 }
