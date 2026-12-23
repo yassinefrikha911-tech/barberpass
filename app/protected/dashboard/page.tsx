@@ -233,6 +233,9 @@ function Dashboard() {
                     <a href="/poster" target="_blank" className="text-sm text-gray-300 underline">
                         {t("printPoster")}
                     </a>
+                    <a href="/protected/salon" className="text-sm text-gray-300 underline">
+                        Ma page salon · صفحة الصالون
+                    </a>
                 </div>
                 <form onSubmit={saveTarget} className="flex flex-col gap-2 sm:ms-auto">
                     <label className="text-sm text-gray-400">{t("targetLabel")}</label>
@@ -352,11 +355,11 @@ function Dashboard() {
     );
 }
 export default function DashboardPage() {
-  return (
-    <Shell staff>
-      <link rel="manifest" href="/pro-manifest" />
-      <link rel="apple-touch-icon" href="/pwa-icon/180" />
-      <Dashboard />
-    </Shell>
-  );
+    return (
+        <Shell staff>
+            <link rel="manifest" href="/pro-manifest" />
+            <link rel="apple-touch-icon" href="/pwa-icon/180" />
+            <Dashboard />
+        </Shell>
+    );
 }
